@@ -18,6 +18,29 @@
 
 ---
 
+## 🌍 CCAE / UCC fork — AT6012 Buildathon 2026
+
+This is the **CCAE (UCC School of Architecture)** fork of `infrared-skills`, kept in sync with upstream for the AT6012 cohort. Our Buildathon submission — the **Regenerative Microclimate Probe**, a multi-physics (UTCI · wind · solar) tool that grounds the SDK's attribute-less OSM trees in **municipal open-data species registers + ESA WorldCover**, with live case studies for Marseille, Cork and Rome — lives in its own repo: **[ccae-lab/at6012-microclimate-probe](https://github.com/ccae-lab/at6012-microclimate-probe)**. We've also proposed the enrichment recipe back to the project in [Infrared-city/infrared-skills#38](https://github.com/Infrared-city/infrared-skills/issues/38).
+
+```mermaid
+flowchart LR
+  A[Site polygon<br/>lat / lng] --> B{Fetch layers}
+  B --> C[Buildings + Weather<br/>infrared SDK]
+  B --> D[Vegetation source]
+  D --> D1[SDK / OSM trees]
+  D --> D2[City open data<br/>species register]
+  D --> D3[ESA WorldCover<br/>EO tree-cover]
+  C --> E[run_area_and_wait<br/>UTCI · Wind · Solar]
+  D1 --> E
+  D2 --> E
+  D3 --> E
+  E --> F[AreaResult.merged_grid]
+  F --> G[regenerative_metrics<br/>heat-stress % · TACI]
+  G --> H[Scorecard + Map probe]
+```
+
+---
+
 > **What this is.** Two ways to use the [Infrared SDK](https://infrared.city/docs/sdk) without leaving the tools you already have:
 >
 > 1. An **agent skill** that teaches Claude Code, Cursor, Codex CLI, GitHub Copilot, and Windsurf how to drive the SDK and read its results.
